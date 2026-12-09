@@ -19,6 +19,11 @@
   <main>
     <article class="panel">
       <h1>Request Account Deletion</h1>
+      <p class="updated">
+        <strong>Company:</strong> Safarnama Travel (PrimeStackLabs)<br>
+        <strong>Effective Date:</strong> 09 December 2026, 02:56 PM IST<br>
+        <strong>Last Updated:</strong> <span id="current-datetime">09 December 2026, 02:56 PM IST</span>
+      </p>
       <p class="muted">This page explains how Safarnama users can request deletion of their account and associated
         personal data.</p>
       <div class="notice"><strong>Publisher setup required:</strong> Replace the email and company placeholders below
@@ -66,12 +71,33 @@
         explain why where required by law.</p>
 
       <h2>Need help?</h2>
-      <p>Contact <strong>[LEGAL COMPANY NAME]</strong> at <a href="mailto:[ACCOUNT DELETION EMAIL]">[ACCOUNT DELETION
+      <p>Contact <strong>Safarnama Travel (PrimeStackLabs)</strong> at <a href="mailto:[ACCOUNT DELETION EMAIL]">[ACCOUNT DELETION
           EMAIL]</a>. Privacy details are available in our <a href="index.html">Privacy Policy</a>.</p>
     </article>
   </main>
-  <footer>© <span id="year"></span> Safarnama. All rights reserved.</footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <footer>
+    &copy; <span id="year"></span> Safarnama Travel (PrimeStackLabs). All rights reserved. &middot;
+    <span id="footer-datetime">09 December 2026, 02:56 PM IST</span>
+  </footer>
+  <script>
+    (function () {
+      var now = new Date();
+      document.getElementById('year').textContent = now.getFullYear();
+      var formatted = now.toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+        timeZoneName: 'short'
+      });
+      var dtEl = document.getElementById('current-datetime');
+      var ftEl = document.getElementById('footer-datetime');
+      if (dtEl) dtEl.textContent = formatted;
+      if (ftEl) ftEl.textContent = formatted;
+    })();
+  </script>
 </body>
 
 </html>
