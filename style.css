@@ -1,38 +1,228 @@
+:root {
+  --brand: #126b55;
+  --brand-dark: #0e5443;
+  --ink: #172033;
+  --text: #344054;
+  --muted: #596579;
+  --bg: #f5f8f7;
+  --surface: #ffffff;
+  --line: #e3e9e6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f5f7fa;
-    color: #333;
-    margin: 0;
-    padding: 40px 20px;
-    line-height: 1.7;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Header & Navigation (shared across Privacy Policy & Delete Account) */
+header {
+  background: var(--brand);
+  color: #ffffff;
+  padding: 24px 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+header h1 {
+  font-size: clamp(24px, 4vw, 32px);
+  color: #ffffff;
+  margin-bottom: 6px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+header p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0;
+}
+
+header .top {
+  max-width: 950px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+header .logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+
+header nav {
+  background: transparent;
+  padding: 0;
+  border-bottom: none;
+}
+
+header nav a {
+  color: #ffffff;
+  margin-left: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+nav {
+  background: var(--surface);
+  padding: 14px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+nav a {
+  color: var(--brand);
+  text-decoration: none;
+  margin: 0 14px;
+  font-weight: 700;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Main Content Containers */
+.container,
+main {
+  max-width: 950px;
+  margin: 36px auto;
+  padding: 0 20px;
 }
 
 .container {
-    max-width: 850px;
-    margin: auto;
-    background: white;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  background: var(--surface);
+  padding: clamp(24px, 5vw, 44px);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px rgba(23, 32, 51, 0.05);
 }
 
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(24px, 5vw, 44px);
+  box-shadow: 0 6px 24px rgba(23, 32, 51, 0.05);
+}
+
+/* Typography */
 h1 {
-    color: #1d3557;
-    border-bottom: 2px solid #e5e7eb;
-    padding-bottom: 15px;
+  font-size: clamp(26px, 4.5vw, 36px);
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
 }
 
 h2 {
-    color: #2563eb;
-    margin-top: 30px;
+  font-size: 21px;
+  color: var(--brand);
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+ul,
+ol {
+  margin: 10px 0 16px 24px;
+  color: var(--text);
+}
+
+li {
+  margin-bottom: 8px;
 }
 
 a {
-    color: #2563eb;
-    text-decoration: none;
+  color: var(--brand);
+  text-decoration: none;
 }
 
 a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
+}
+
+.updated,
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+/* Callouts & Buttons */
+.notice {
+  background: #fff8e8;
+  border: 1px solid #f1dfb4;
+  border-left: 4px solid #e0a126;
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin: 22px 0;
+  color: #624b16;
+}
+
+.cta {
+  display: inline-block;
+  background: var(--brand);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  margin: 10px 0;
+  transition: background 0.15s ease;
+}
+
+.cta:hover {
+  background: var(--brand-dark);
+  text-decoration: none;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 24px 20px;
+  background: var(--brand);
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 48px;
+  font-size: 14px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .container,
+  main {
+    margin: 18px auto;
+  }
+
+  .container,
+  .panel {
+    padding: 22px 18px;
+  }
+
+  nav a,
+  header nav a {
+    display: inline-block;
+    margin: 6px 10px;
+  }
 }
