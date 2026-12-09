@@ -25,10 +25,10 @@ GITHUB PAGES DEPLOYMENT:
 PUBLIC URLS:
 
 Privacy Policy:
-https://YOUR-USERNAME.github.io/Safarnama-Policies/
+https://primestacklabs.github.io/SafarNamma_Policies/
 
 Account Deletion:
-https://YOUR-USERNAME.github.io/Safarnama-Policies/delete-account.html
+https://primestacklabs.github.io/SafarNamma_Policies/delete-account.html
 
 IMPORTANT:
 
